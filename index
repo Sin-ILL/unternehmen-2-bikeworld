@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike World Augsburg – Fahrräder, E-Bikes und Service</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --secondary: #2f5f96;
+      --accent: #eaf2fb;
+      --dark: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .logo span {
+      font-weight: normal;
+      color: #111827;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    .hero {
+      min-height: 72vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.35)),
+        url('https://images.unsplash.com/photo-1519583272095-6433daf26b6e?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 3rem 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      max-width: 760px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 1.08rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.2rem;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1rem;
+    }
+
+    .section h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      max-width: 860px;
+      margin-bottom: 2rem;
+      color: #374151;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 7px 22px rgba(0,0,0,0.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .facts {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .fact-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .fact-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .two-col img {
+      width: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .locations {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .location-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .location-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .process-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      background: white;
+    }
+
+    .process-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.04);
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .hours-table th {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .jobs {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .job-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .job-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .job-item small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .news-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .news-item {
+      background: white;
+      border-left: 4px solid var(--secondary);
+      border-radius: 8px;
+      padding: 1rem 1rem 1rem 1.2rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .news-item small {
+      color: var(--muted);
+    }
+
+    .cta {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      margin-top: 4rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    footer h4 {
+      color: white;
+      margin-bottom: 0.75rem;
+    }
+
+    footer p, footer li, footer a {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 0.45rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      text-align: center;
+      padding: 1rem;
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 920px) {
+      .two-col,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">Fahrradhandel, Werkstatt und Online-Shop für die Region Augsburg und Schwaben</div>
+    <div class="nav">
+      <div class="logo">Bike World <span>Augsburg</span></div>
+      <nav class="nav-links">
+        <a href="#sortiment">Sortiment</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#standorte">Standorte</a>
+        <a href="#ablauf">So arbeiten wir</a>
+        <a href="#service">Service</a>
+        <a href="#jobs">Karriere</a>
+        <a href="#aktuelles">Aktuelles</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Alles rund ums Fahrrad – regional verwurzelt, professionell organisiert</h1>
+      <p>
+        Bike World Augsburg verbindet persönliche Beratung in der Filiale mit einem breiten Online-Angebot,
+        einem strukturierten Warenfluss und einem eingespielten Team in Verkauf, Lager, Werkstatt und Kundenservice.
+        Seit vielen Jahren sind wir Ansprechpartner für Fahrräder, E-Bikes, Zubehör und Serviceleistungen in der Region.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#ueber-uns">Mehr über uns</a>
+        <a class="btn btn-secondary" href="#jobs">Zu den Stellen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sortiment">
+    <h2>Unser Sortiment</h2>
+    <p class="section-intro">
+      In unseren Filialen und im Online-Shop finden Kundinnen und Kunden ein umfangreiches Angebot für Alltag,
+      Freizeit und sportliche Nutzung. Das Sortiment wird zentral geplant, regelmäßig aktualisiert und über unser
+      Warenwirtschaftssystem gesteuert. Dadurch sind Bestände, Nachbestellungen und Filialverfügbarkeiten jederzeit im Blick.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1508973379184-7517410fb0fb?auto=format&fit=crop&w=1200&q=80" alt="E-Bike Ausstellung" />
+        <div class="card-content">
+          <h3>E-Bikes & Cityräder</h3>
+          <p>Für Pendlerinnen, Familien und Freizeitfahrer mit verschiedenen Ausstattungs- und Preisklassen.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80" alt="Sportliche Fahrräder" />
+        <div class="card-content">
+          <h3>Mountainbikes & Trekking</h3>
+          <p>Robuste und sportliche Modelle für Gelände, Tour und längere Strecken – inklusive passendem Zubehör.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=80" alt="Fahrradzubehör im Regal" />
+        <div class="card-content">
+          <h3>Zubehör & Ersatzteile</h3>
+          <p>Helme, Anhänger, Beleuchtung, Fahrradcomputer, Taschen, Schlösser und ausgewählte Ersatzteile.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=80" alt="Werkstatt und Service" />
+        <div class="card-content">
+          <h3>Werkstatt & Inspektion</h3>
+          <p>Reparaturen, Wartung, Software-Updates für E-Bikes und saisonale Serviceangebote.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section facts">
+    <h2>Bike World Augsburg in Zahlen</h2>
+    <p class="section-intro">
+      Unser Unternehmen ist in den vergangenen Jahren kontinuierlich gewachsen. Die Kombination aus Filialgeschäft,
+      Online-Shop, Lagerorganisation und Werkstattservice ermöglicht einen zuverlässigen Ablauf im Tagesgeschäft.
+    </p>
+
+    <div class="facts-grid">
+      <div class="fact-box">
+        <strong>3</strong>
+        Standorte in und um Augsburg
+      </div>
+      <div class="fact-box">
+        <strong>rund 20</strong>
+        Mitarbeitende im Verkauf, Lager, Service und in der Verwaltung
+      </div>
+      <div class="fact-box">
+        <strong>1,5 Mio. €</strong>
+        Jahresumsatz im letzten Geschäftsjahr
+      </div>
+      <div class="fact-box">
+        <strong>1</strong>
+        zentrales Lager mit geregelter Bestandsführung
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ueber-uns">
+    <div class="two-col">
+      <div>
+        <h2>Über uns</h2>
+        <p class="section-intro">
+          Bike World Augsburg ist ein regional tätiges Handelsunternehmen mit Schwerpunkt auf Fahrrädern,
+          E-Bikes, Zubehör und ergänzenden Serviceleistungen. Der Betrieb verbindet den stationären Verkauf
+          mit einem Online-Shop und einem klar organisierten Warenfluss zwischen Lager und Filialen.
+        </p>
+        <p style="margin-bottom: 1rem; color:#374151;">
+          Im Unternehmen arbeiten Mitarbeitende in unterschiedlichen Aufgabenbereichen zusammen: Beratung,
+          Verkauf, Kasse, Lager, Wareneingang, Werkstatt, Kundenservice und kaufmännische Organisation.
+          Durch abgestimmte Abläufe, feste Zuständigkeiten und digitale Bestandsführung kann das Unternehmen
+          große Sortimentsteile zuverlässig verwalten und saisonale Nachfragespitzen bewältigen.
+        </p>
+        <p style="color:#374151;">
+          Ein besonderer Schwerpunkt liegt auf der Verbindung aus persönlicher Beratung vor Ort und strukturierter
+          Verkaufsabwicklung. Kundinnen und Kunden können Produkte in der Filiale testen, online reservieren oder
+          direkt über den Shop bestellen. Alle wesentlichen Bestands- und Warenbewegungen werden systemgestützt erfasst.
+        </p>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80" alt="Beratung im Fahrradhandel" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="standorte">
+    <h2>Unsere Standorte</h2>
+    <p class="section-intro">
+      Mit mehreren Standorten in der Region deckt Bike World Augsburg unterschiedliche Kundengruppen und Bedarfe ab.
+      Die Filialen arbeiten mit abgestimmten Öffnungszeiten, einheitlichen Serviceabläufen und zentraler Warenversorgung.
+    </p>
+
+    <div class="locations">
+      <div class="location-box">
+        <h4>Augsburg-Innenstadt</h4>
+        <p>Beratung, Verkauf, Zubehör und Abholstation für Online-Bestellungen.</p>
+      </div>
+      <div class="location-box">
+        <h4>Stadtbergen</h4>
+        <p>Größere Ausstellungsfläche mit Schwerpunkt E-Bikes und Familienräder.</p>
+      </div>
+      <div class="location-box">
+        <h4>Königsbrunn</h4>
+        <p>Werkstattnahe Filiale mit Lageranbindung und saisonalen Aktionsangeboten.</p>
+      </div>
+    </div>
+
+    <table class="hours-table">
+      <thead>
+        <tr>
+          <th>Tag</th>
+          <th>Öffnungszeiten</th>
+          <th>Hinweis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Montag–Freitag</td>
+          <td>09:00–18:30 Uhr</td>
+          <td>Beratung, Verkauf und Warenabholung</td>
+        </tr>
+        <tr>
+          <td>Samstag</td>
+          <td>09:00–14:00 Uhr</td>
+          <td>verkürzte Service- und Werkstattannahme</td>
+        </tr>
+        <tr>
+          <td>Sonntag</td>
+          <td>geschlossen</td>
+          <td>keine Warenannahme</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="ablauf">
+    <h2>So arbeiten wir</h2>
+    <p class="section-intro">
+      Damit ein breites Sortiment an mehreren Standorten verfügbar bleibt, setzt Bike World Augsburg auf geregelte,
+      kaufmännisch organisierte Abläufe. Bestellungen, Bestände und Nachlieferungen werden nicht improvisiert,
+      sondern systematisch erfasst und gesteuert.
+    </p>
+
+    <div class="process-grid">
+      <div class="process-box">
+        <h4>Warenwirtschaftssystem</h4>
+        <p>Bestände, Wareneingänge, Nachbestellungen und Filialverfügbarkeiten werden digital gepflegt und laufend aktualisiert.</p>
+      </div>
+      <div class="process-box">
+        <h4>Zentrales Lager</h4>
+        <p>Ein eigenes Lager übernimmt Wareneingang, Zwischenlagerung und die Versorgung der Filialen sowie des Online-Shops.</p>
+      </div>
+      <div class="process-box">
+        <h4>Online-Shop</h4>
+        <p>Produkte können online bestellt oder zur Abholung reserviert werden. Die Verfügbarkeit wird mit dem Lagerbestand abgeglichen.</p>
+      </div>
+      <div class="process-box">
+        <h4>Feste Zuständigkeiten</h4>
+        <p>Verkauf, Lager, Werkstatt und Kundenservice arbeiten mit klaren Rollen, geregelten Zeiten und verbindlichen Abläufen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="service">
+    <h2>Service für unsere Kundinnen und Kunden</h2>
+    <p class="section-intro">
+      Neben dem klassischen Verkauf bietet Bike World Augsburg verschiedene Zusatzleistungen an. Dazu gehören Terminvereinbarungen,
+      Inspektionen, Reparaturannahme, Leasingberatung und die Bearbeitung von Online-Bestellungen.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-content">
+          <h3>Werkstattservice</h3>
+          <p>Inspektion, Reparatur, Umbauten und Software-Updates für E-Bikes mit verbindlicher Terminvergabe.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-content">
+          <h3>Click & Collect</h3>
+          <p>Produkte online reservieren, Bestand prüfen und an einem unserer Standorte abholen.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-content">
+          <h3>Leasing & Finanzierung</h3>
+          <p>Beratung zu Dienstrad-Angeboten und abgestimmte Prozesse für Arbeitgeber und Beschäftigte.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-content">
+          <h3>Kundenservice</h3>
+          <p>Bearbeitung von Rückfragen zu Bestellungen, Lieferzeiten, Zubehörpaketen und Serviceleistungen.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="jobs">
+    <h2>Karriere bei Bike World Augsburg</h2>
+    <p class="section-intro">
+      Damit unsere Filialen, das Lager und der Online-Vertrieb reibungslos funktionieren, suchen wir regelmäßig Verstärkung.
+      Wir arbeiten mit eingespielten Teams, klaren Tagesabläufen und festen Zuständigkeiten in den einzelnen Bereichen.
+    </p>
+
+    <div class="jobs">
+      <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Aktuelle Einblicke in offene Stellen</h3>
+      <p style="color:#4b5563;">
+        Für unsere drei Standorte und das zentrale Lager beschäftigen wir derzeit rund 20 Mitarbeitende. Aufgrund der guten
+        Geschäftsentwicklung und des wachsenden Online-Geschäfts bauen wir einzelne Bereiche weiter aus.
+      </p>
+
+      <div class="job-list">
+        <div class="job-item">
+          <small>Standort Stadtbergen | Vollzeit</small>
+          <h3>Verkaufsmitarbeiter/in Fahrrad & Zubehör (m/w/d)</h3>
+          <p>Sie beraten Kundinnen und Kunden, pflegen Warenbestände, unterstützen die Kassenabläufe und arbeiten eng mit Lager und Werkstatt zusammen.</p>
+        </div>
+        <div class="job-item">
+          <small>Zentrallager | Vollzeit</small>
+          <h3>Mitarbeiter/in Lager und Warenfluss (m/w/d)</h3>
+          <p>Sie übernehmen Wareneingang, Einlagerung, Bestandskontrolle, Filialbelieferung und die Vorbereitung von Online-Bestellungen.</p>
+        </div>
+        <div class="job-item">
+          <small>Standort Augsburg-Innenstadt | Teilzeit/Vollzeit</small>
+          <h3>Mitarbeiter/in Kundenservice & Auftragsabwicklung (m/w/d)</h3>
+          <p>Sie bearbeiten Bestellungen, stimmen Abholtermine ab, beantworten Rückfragen und unterstützen die strukturierte Auftragsabwicklung im Tagesgeschäft.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="aktuelles">
+    <h2>Aktuelles aus dem Unternehmen</h2>
+    <div class="news-list">
+      <article class="news-item">
+        <small>18. März 2026</small>
+        <h3 style="margin: 0.35rem 0; color: var(--primary);">Sortimentserweiterung im Bereich E-Bikes und Zubehör</h3>
+        <p>Bike World Augsburg hat sein saisonales Angebot erweitert und zusätzliche Lagerkapazitäten für stark nachgefragte Modelle geschaffen.</p>
+      </article>
+      <article class="news-item">
+        <small>03. Februar 2026</small>
+        <h3 style="margin: 0.35rem 0; color: var(--primary);">Weiterer Ausbau des Online-Shops</h3>
+        <p>Durch verbesserte Bestandsanzeige und Reservierungsfunktionen sollen Kundinnen und Kunden schneller auf verfügbare Produkte zugreifen können.</p>
+      </article>
+      <article class="news-item">
+        <small>14. Januar 2026</small>
+        <h3 style="margin: 0.35rem 0; color: var(--primary);">Werkstattorganisation für Saisonstart vorbereitet</h3>
+        <p>Mit festen Annahmezeiten, digitaler Terminvergabe und abgestimmten Lagerprozessen bereitet sich das Unternehmen auf die Hauptsaison vor.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta">
+      <div>
+        <h2 style="color:white; margin-bottom: 0.5rem;">Bike World Augsburg – regionaler Fachhandel mit klaren Abläufen</h2>
+        <p style="max-width: 700px; color:#ecfeff;">
+          Mehrere Standorte, digitales Bestandsmanagement, eigenes Lager und ein breites Sortiment machen uns zum starken Ansprechpartner in der Region.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="#jobs">Offene Stellen ansehen</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Bike World Augsburg</h4>
+        <p>Regionaler Fachhandel für Fahrräder, E-Bikes, Zubehör und Service.</p>
+        <p style="margin-top:0.75rem;">Hauptsitz: Augsburg<br>Friedberger Straße 112<br>86163 Augsburg</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Telefon: 0821 5567 430</li>
+          <li>E-Mail: info@bikeworld-augsburg.de</li>
+          <li>Service: service@bikeworld-augsburg.de</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bereiche</h4>
+        <ul>
+          <li><a href="#sortiment">Sortiment</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#jobs">Karriere</a></li>
+          <li><a href="#aktuelles">Aktuelles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hinweise</h4>
+        <ul>
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+          <li><a href="#">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Bike World Augsburg – Fahrräder, E-Bikes und Service in der Region</div>
+  </footer>
+</body>
+</html>
